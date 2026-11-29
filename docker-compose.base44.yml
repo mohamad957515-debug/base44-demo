@@ -1,0 +1,47 @@
+name: webino
+
+services:
+  web:
+    image: node:22
+    working_dir: /app
+    # Dependencies live in a named volume, so install once on first boot and keep
+    # the source mount live for hot reload.
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -d node_modules/next ]; then
+          npm install --no-audit --no-fund
+        fi
+        exec npm run dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - "${BASE44_PROJECT_ROOT}:/app"
+      - web_node_modules:/app/node_modules
+      - web_next:/app/.next
+    environment:
+      # Pass-through flags for the preview proxy (see next.config.mjs).
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - NEXT_TELEMETRY_DISABLED=1
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+    env_file:
+      - /run/base44/app.env
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 180s
+    restart: on-failure
+
+volumes:
+  web_node_modules:
+  web_next:
