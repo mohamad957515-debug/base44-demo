@@ -53,7 +53,7 @@ export default function Header() {
     <header className={cx("site-header", solid && "is-scrolled", !isHome && "is-solid")}>
       <div className="container">
         <div className="site-header__bar">
-          <Logo onDark={!solid} />
+          <Logo />
 
           <nav className="nav" aria-label="ناوبری اصلی">
             {navItems.map((item) =>

@@ -26,7 +26,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
 
   if (status === "done") {
     return (
-      <p className="footer-note" style={{ color: "var(--lime)" }}>
+      <p className="footer-note" style={{ color: "#3d7d00" }}>
         <Icon name="check" size={14} />
         عضویت شما ثبت شد. ممنون که همراه وبینو هستید.
       </p>
@@ -56,7 +56,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
         <button type="submit">عضویت</button>
       </div>
       {status === "error" ? (
-        <span className="footer-note" style={{ color: "#ffb4b4" }}>
+        <span className="footer-note" style={{ color: "#b42318" }}>
           یک ایمیل معتبر وارد کنید.
         </span>
       ) : null}
@@ -81,7 +81,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Logo onDark />
+            <Logo />
             <p>
               وبینو؛ شریک رشد دیجیتال کسب‌وکارهای ایرانی. از استراتژی و طراحی تا سئو، محتوا و
               کمپین، یک تیم برای رشد یکپارچه برند شما.
@@ -90,7 +90,7 @@ export default function Footer() {
               <span className="h4" style={{ fontSize: "0.85rem" }}>
                 خبرنامه رشد
               </span>
-              <p className="tiny" style={{ color: "rgba(250,250,246,.45)" }}>
+              <p className="tiny" style={{ color: "var(--muted)" }}>
                 نکته‌های کاربردی رشد دیجیتال، ماهی یک ایمیل.
               </p>
               <NewsletterForm />
@@ -187,12 +187,12 @@ export default function Footer() {
                 ))}
               </div>
             ) : (
-              <p className="tiny" style={{ color: "rgba(250,250,246,.35)", marginTop: "1rem" }}>
+              <p className="tiny" style={{ color: "#8a939f", marginTop: "1rem" }}>
                 لینک شبکه‌های اجتماعی پس از ثبت در پنل مدیریت نمایش داده می‌شود.
               </p>
             )}
 
-            <p className="tiny" style={{ color: "rgba(250,250,246,.35)", marginTop: "1rem" }}>
+            <p className="tiny" style={{ color: "#8a939f", marginTop: "1rem" }}>
               دسته‌بندی‌های وبلاگ:{" "}
               {blogCategories.slice(0, 4).map((c, i) => (
                 <span key={c}>

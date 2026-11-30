@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import HeroVisual from "@/components/HeroVisual";
+import HeroScene3D from "@/components/HeroScene3D";
+import FilmBand from "@/components/FilmBand";
+import SpatialShowcase from "@/components/SpatialShowcase";
 import Marquee from "@/components/Marquee";
 import ConsultationForm from "@/components/ConsultationForm";
 import SectionHead from "@/components/SectionHead";
@@ -33,7 +35,7 @@ export default function HomePage() {
     <>
       {/* ---------------- hero ---------------- */}
       <section className="hero" aria-labelledby="hero-title">
-        <div className="grid-bg grid-bg--dark" aria-hidden="true" />
+        <div className="grid-bg" aria-hidden="true" />
         <span className="glow hero__glow-cyan" aria-hidden="true" />
         <span className="glow hero__glow-lime" aria-hidden="true" />
 
@@ -52,7 +54,7 @@ export default function HomePage() {
                 دریافت مشاوره رایگان
                 <Icon name="arrow" size={18} className="i-arrow" />
               </Link>
-              <Link href="/portfolio" className="btn btn--ghost-light btn--lg">
+              <Link href="/portfolio" className="btn btn--ghost btn--lg">
                 مشاهده نمونه‌کارها
               </Link>
             </div>
@@ -66,7 +68,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <HeroVisual />
+          <HeroScene3D />
         </div>
       </section>
 
@@ -140,6 +142,23 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- brand film ---------------- */}
+      <FilmBand />
+
+      {/* ---------------- 3d showcase ---------------- */}
+      <section className="section section--tight" aria-labelledby="spatial-title">
+        <div className="container">
+          <SectionHead
+            id="spatial-title"
+            eyebrow="فضای سه‌بعدی"
+            title="خدمات وبینو، در یک صحنه سه‌بعدی"
+            desc="چهار مسیر اصلی رشد را در فضایی معلق ببینید؛ همان‌قدر روشن و منظم که در اجرا تحویل می‌گیرید."
+            center
+          />
+          <SpatialShowcase />
         </div>
       </section>
 
@@ -276,7 +295,7 @@ export default function HomePage() {
           </div>
 
           <div className="experience__visual" aria-hidden="true">
-            <div className="grid-bg grid-bg--dark" />
+            <div className="grid-bg" />
             <div className="experience__chips">
               <span>گزارش هفتگی</span>
               <span>فایل تحویل</span>
@@ -291,7 +310,7 @@ export default function HomePage() {
               </div>
               <div className="art-window__body">
                 <div className="art-rows" style={{ gap: ".5rem" }}>
-                  <i style={{ width: "55%", height: 9, background: "rgba(250,250,246,.35)" }} />
+                  <i style={{ width: "55%", height: 9, background: "rgba(9,11,15,.18)" }} />
                   <i />
                   <i />
                 </div>
@@ -309,10 +328,20 @@ export default function HomePage() {
             <div className="art-phone">
               <div className="art-phone__screen">
                 <span className="art-phone__notch" />
-                <span className="art-post" />
+                <video
+                  className="art-phone__video"
+                  src="/media/webino-film.mp4"
+                  poster="/media/webino-film.jpg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
                 <span className="art-phone__line" />
                 <span className="art-phone__line short" />
-                <span className="art-post art-post--tall" />
               </div>
             </div>
           </div>

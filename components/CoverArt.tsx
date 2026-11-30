@@ -22,14 +22,14 @@ export default function CoverArt({
       <span className="cover__blob cover__blob--2" />
       {project.art === "type" ? (
         <div className="cover__ui" style={{ background: "transparent", border: 0, boxShadow: "none", width: "78%", display: "grid", gap: ".5rem" }}>
-          <span className="cover__type-line" style={{ height: "1.35rem", borderRadius: 6, background: "rgba(250,250,246,.92)", width: "92%", display: "block" }} />
+          <span className="cover__type-line" style={{ height: "1.35rem", borderRadius: 6, background: "rgba(9,11,15,.82)", width: "92%", display: "block" }} />
           <span className="cover__type-line" style={{ height: "1.35rem", borderRadius: 6, background: project.accent, width: "66%", display: "block" }} />
-          <span className="cover__type-line" style={{ height: "1.35rem", borderRadius: 6, background: "rgba(250,250,246,.35)", width: "42%", display: "block" }} />
+          <span className="cover__type-line" style={{ height: "1.35rem", borderRadius: 6, background: "rgba(9,11,15,.2)", width: "42%", display: "block" }} />
           <span
             style={{
               marginTop: ".6rem",
               fontSize: ".55rem",
-              color: "rgba(250,250,246,.5)",
+              color: "rgba(9,11,15,.45)",
               letterSpacing: ".08em",
               direction: "ltr",
             }}

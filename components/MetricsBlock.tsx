@@ -24,7 +24,7 @@ export default function MetricsBlock() {
                     {faDigits(stat.value)}
                     <small>{metric.unit}</small>
                   </span>
-                  <span className="tiny" style={{ color: "rgba(250,250,246,.45)" }}>
+                  <span className="tiny" style={{ color: "var(--muted)" }}>
                     {stat.note || "داده تأییدشده"}
                   </span>
                   <span className="metric__bar">
@@ -34,7 +34,7 @@ export default function MetricsBlock() {
               ) : (
                 <>
                   <span className="metric__pending">در انتظار داده تأییدشده</span>
-                  <span className="tiny" style={{ color: "rgba(250,250,246,.35)" }}>
+                  <span className="tiny" style={{ color: "#9aa3ae" }}>
                     آمار تنها پس از ثبت و تأیید در پنل مدیریت نمایش داده می‌شود.
                   </span>
                   <span className="metric__bar" aria-hidden="true">
@@ -53,16 +53,16 @@ export default function MetricsBlock() {
           justifyContent: "space-between",
           marginTop: "1.5rem",
           paddingTop: "1.25rem",
-          borderTop: "1px solid var(--line-dark)",
+          borderTop: "1px solid var(--line)",
           gap: "1rem",
         }}
       >
-        <p className="tiny" style={{ color: "rgba(250,250,246,.45)", maxWidth: "60ch" }}>
+        <p className="tiny" style={{ color: "var(--muted)", maxWidth: "60ch" }}>
           {hydrated && verified.length === 0
             ? "هنوز داده تأییدشده‌ای ثبت نشده است. وبینو اعداد بدون سند را منتشر نمی‌کند."
             : "همه شاخص‌ها از گزارش پروژه‌های واقعی استخراج و در پنل مدیریت ثبت می‌شوند."}
         </p>
-        <Link href="/contact#consult" className="link-arrow link-arrow--light">
+        <Link href="/contact#consult" className="link-arrow">
           بررسی وضعیت کسب‌وکار من
           <Icon name="arrow" size={16} className="i-arrow" />
         </Link>

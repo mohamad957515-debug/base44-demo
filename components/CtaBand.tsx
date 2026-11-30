@@ -16,7 +16,7 @@ export default function CtaBand({
     <section className="section section--tight" aria-labelledby="cta-title">
       <div className="container">
         <div className="cta-band">
-          <div className="grid-bg grid-bg--dark" aria-hidden="true" />
+          <div className="grid-bg" aria-hidden="true" />
           <div className="cta-band__deco" aria-hidden="true">
             <i />
             <i />
@@ -27,15 +27,13 @@ export default function CtaBand({
             <h2 className="cta-band__title" id="cta-title">
               {title}
             </h2>
-            <p className="lead" style={{ color: "rgba(250,250,246,.66)" }}>
-              {desc}
-            </p>
+            <p className="lead">{desc}</p>
             <div className="cta-band__actions">
               <Link href={primary.href} className="btn btn--lime btn--lg">
                 {primary.label}
                 <Icon name="arrow" size={18} className="i-arrow" />
               </Link>
-              <Link href={secondary.href} className="btn btn--ghost-light btn--lg">
+              <Link href={secondary.href} className="btn btn--ghost btn--lg">
                 {secondary.label}
               </Link>
             </div>

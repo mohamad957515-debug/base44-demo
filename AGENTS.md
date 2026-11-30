@@ -28,6 +28,9 @@ Next.js App Router (15), React 19, TypeScript, hand-written CSS in `styles/`.
 - Shop catalogue + coupon codes (`WEBINO10`, `GROWTH15`): `lib/products.ts`
 - Site metadata / JSON-LD: `app/layout.tsx`; sitemap & robots: `app/sitemap.ts`, `app/robots.ts`
 
+- **Light "Apple" theme + 3D layer.** `styles/scene3d.css` is imported last and re-skins the public chrome (hero, header, footer, CTA band, metrics, pricing, portfolio/blog cover art) to light glass surfaces. The landing 3D lives in `components/HeroScene3D.tsx` (pointer-parallax panels), `components/SpatialShowcase.tsx` (four-card 3D fan) and `components/FilmBand.tsx` (video + play/pause, paused off-screen via IntersectionObserver). Both scenes respect `prefers-reduced-motion`.
+- **Brand film asset.** `public/media/webino-film.mp4` is a generated 16s seamless loop (ffmpeg `gradients` layers, forward + reversed concat) with `webino-film.jpg` as poster. Regenerate the poster whenever the film changes; keep it light and small (<1 MB) so autoplay stays cheap.
+
 ## Verification
 
 - All routes return 200 with server-rendered `<h1>`; `/dashboard` and `/admin` are client shells guarded by the store session.
